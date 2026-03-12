@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Document Analyzer</h1>
+    <p>Upload documents and ask questions about them.</p>
+  </header>
+
+  <main>
+    <!-- Left panel: document management -->
+    <section class="panel" id="docs-panel">
+      <h2>Documents</h2>
+
+      <div class="upload-area" id="drop-zone">
+        <p>Drag &amp; drop a file here, or</p>
+        <label class="btn" for="file-input">Choose File</label>
+        <input type="file" id="file-input" accept=".pdf,.docx,.doc,.xlsx,.xls" hidden />
+        <p class="hint">PDF, Word, Excel — up to 50 MB</p>
+      </div>
+
+      <div id="upload-progress" class="hidden">
+        <div class="spinner"></div>
+        <span id="upload-status">Uploading…</span>
+      </div>
+
+      <ul id="doc-list" class="doc-list"></ul>
+    </section>
+
+    <!-- Right panel: Q&A -->
+    <section class="panel" id="qa-panel">
+      <h2>Ask a Question</h2>
+      <p class="hint">Select one or more documents, then type your question.</p>
+
+      <div id="chat-area"></div>
+
+      <div class="input-row">
+        <textarea
+          id="question-input"
+          placeholder="Type your question…"
+          rows="2"
+        ></textarea>
+        <button id="ask-btn" class="btn primary" disabled>Ask</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
