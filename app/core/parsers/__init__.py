@@ -2,6 +2,7 @@ from .base import BaseParser, PageSection
 from .pdf_parser import PdfParser
 from .docx_parser import DocxParser
 from .excel_parser import ExcelParser
+from .txt_parser import TxtParser
 
 _EXT_MAP = {
     ".pdf": PdfParser,
@@ -9,6 +10,7 @@ _EXT_MAP = {
     ".doc": DocxParser,
     ".xlsx": ExcelParser,
     ".xls": ExcelParser,
+    ".txt": TxtParser,
 }
 
 SUPPORTED_EXTENSIONS = set(_EXT_MAP.keys())
